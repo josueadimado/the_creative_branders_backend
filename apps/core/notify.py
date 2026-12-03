@@ -400,6 +400,8 @@ def notify_masterclass(interest: MasterclassInterest) -> None:
     facts = [
         ("Name", interest.name),
         ("Email", interest.email),
+        ("Phone", interest.phone),
+        ("WhatsApp", interest.whatsapp),
         ("Industry", interest.industry),
         ("Role", _blank(interest.role)),
         ("Experience", _blank(interest.experience)),

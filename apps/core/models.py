@@ -166,6 +166,8 @@ class MasterclassInterest(VisitRecord):
 
     name = models.CharField(max_length=120)
     email = models.EmailField()
+    phone = models.CharField(max_length=40)
+    whatsapp = models.CharField(max_length=40)
     industry = models.CharField(max_length=80)
     role = models.CharField(max_length=160, blank=True)
     experience = models.CharField(max_length=40, blank=True)

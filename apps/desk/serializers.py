@@ -334,6 +334,8 @@ class MasterclassDeskSerializer(serializers.ModelSerializer):
             "id",
             "name",
             "email",
+            "phone",
+            "whatsapp",
             "industry",
             "role",
             "experience",

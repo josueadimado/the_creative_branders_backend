@@ -216,6 +216,8 @@ class MasterclassInterestSerializer(VisitFieldsMixin, ConsentRecordMixin, BotChe
         fields = [
             "name",
             "email",
+            "phone",
+            "whatsapp",
             "industry",
             "role",
             "experience",
@@ -228,6 +230,18 @@ class MasterclassInterestSerializer(VisitFieldsMixin, ConsentRecordMixin, BotChe
 
     def validate_email(self, value: str) -> str:
         return value.strip().lower()
+
+    def validate_phone(self, value: str) -> str:
+        text = _limited_text(value, 40, "Keep the phone number to 40 characters or less.")
+        if not text:
+            raise serializers.ValidationError("Please enter your phone number.")
+        return text
+
+    def validate_whatsapp(self, value: str) -> str:
+        text = _limited_text(value, 40, "Keep the WhatsApp number to 40 characters or less.")
+        if not text:
+            raise serializers.ValidationError("Please enter your WhatsApp number.")
+        return text
 
     def validate_industry(self, value: str) -> str:
         industry = (value or "").strip().lower()

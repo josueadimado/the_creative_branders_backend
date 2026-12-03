@@ -384,6 +384,8 @@ class MasterclassListView(DeskAPIView):
             request,
             "name",
             "email",
+            "phone",
+            "whatsapp",
             "industry",
             "role",
             "experience",

@@ -44,9 +44,9 @@ class AcademyInterestAdmin(admin.ModelAdmin):
 
 @admin.register(MasterclassInterest)
 class MasterclassInterestAdmin(admin.ModelAdmin):
-    list_display = ("name", "email", "industry", "experience", "utm_source", "created_at")
+    list_display = ("name", "email", "phone", "whatsapp", "industry", "experience", "utm_source", "created_at")
     list_filter = ("industry", "experience", "created_at")
-    search_fields = ("name", "email", "industry", "role", "message", "utm_source", "utm_campaign")
+    search_fields = ("name", "email", "phone", "whatsapp", "industry", "role", "message", "utm_source", "utm_campaign")
     readonly_fields = ("consent_at", "created_at", *VISIT_FIELDS)
 
 
