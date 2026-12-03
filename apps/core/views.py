@@ -9,10 +9,11 @@ from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 
 from .guards import client_ip
-from .models import AcademyInterest, InquiryMessage, NewsletterSignup, StudioEvent, WaitlistSignup
-from .notify import notify_academy, notify_inquiry, notify_newsletter, notify_waitlist
+from .models import AcademyInterest, InquiryMessage, MasterclassInterest, NewsletterSignup, StudioEvent, WaitlistSignup
+from .notify import notify_academy, notify_inquiry, notify_masterclass, notify_newsletter, notify_waitlist
 from .serializers import (
     AcademyInterestSerializer,
+    MasterclassInterestSerializer,
     InquiryMessageSerializer,
     NewsletterSignupSerializer,
     StudioEventSerializer,
@@ -85,6 +86,17 @@ class AcademyInterestCreateView(generics.CreateAPIView):
     def perform_create(self, serializer):
         interest = serializer.save()
         notify_academy(interest)
+
+
+class MasterclassInterestCreateView(generics.CreateAPIView):
+    queryset = MasterclassInterest.objects.all()
+    serializer_class = MasterclassInterestSerializer
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "masterclass"
+
+    def perform_create(self, serializer):
+        interest = serializer.save()
+        notify_masterclass(interest)
 
 
 class StudioEventCreateView(generics.CreateAPIView):

@@ -1,7 +1,7 @@
 """Show form submissions in Django admin so they can be triaged without extra tools."""
 from django.contrib import admin
 
-from .models import AcademyInterest, InquiryMessage, NewsletterSignup, StudioEvent, WaitlistSignup
+from .models import AcademyInterest, InquiryMessage, MasterclassInterest, NewsletterSignup, StudioEvent, WaitlistSignup
 
 VISIT_FIELDS = (
     "utm_source",
@@ -39,6 +39,14 @@ class NewsletterSignupAdmin(admin.ModelAdmin):
 class AcademyInterestAdmin(admin.ModelAdmin):
     list_display = ("name", "email", "utm_source", "created_at")
     search_fields = ("name", "email", "message", "utm_source", "utm_campaign")
+    readonly_fields = ("consent_at", "created_at", *VISIT_FIELDS)
+
+
+@admin.register(MasterclassInterest)
+class MasterclassInterestAdmin(admin.ModelAdmin):
+    list_display = ("name", "email", "industry", "experience", "utm_source", "created_at")
+    list_filter = ("industry", "experience", "created_at")
+    search_fields = ("name", "email", "industry", "role", "message", "utm_source", "utm_campaign")
     readonly_fields = ("consent_at", "created_at", *VISIT_FIELDS)
 
 

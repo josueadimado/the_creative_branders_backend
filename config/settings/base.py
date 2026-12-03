@@ -157,6 +157,7 @@ REST_FRAMEWORK = {
         "waitlist": "8/hour",
         "newsletter": "8/hour",
         "academy": "8/hour",
+        "masterclass": "8/hour",
         # Meaningful site actions after cookie Accept. Higher than forms; still capped.
         "studio_event": "180/hour",
     },

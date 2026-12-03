@@ -20,6 +20,7 @@ from .models import (
     TIMELINE_OPTIONS,
     AcademyInterest,
     InquiryMessage,
+    MasterclassInterest,
     NewsletterSignup,
     StudioEvent,
     WaitlistSignup,
@@ -190,6 +191,58 @@ class AcademyInterestSerializer(VisitFieldsMixin, ConsentRecordMixin, BotCheckMi
 
     def validate_email(self, value: str) -> str:
         return value.strip().lower()
+
+    def validate_message(self, value: str) -> str:
+        return _limited_text(value, 4000, "Keep the note to 4,000 characters or less.")
+
+
+ALLOWED_MASTERCLASS_INDUSTRIES = {
+    "marketing",
+    "tech",
+    "education",
+    "finance",
+    "health",
+    "retail",
+    "media",
+    "nonprofit",
+    "other",
+}
+ALLOWED_MASTERCLASS_EXPERIENCE = {"", "beginner", "some", "regular", "advanced"}
+
+
+class MasterclassInterestSerializer(VisitFieldsMixin, ConsentRecordMixin, BotCheckMixin, serializers.ModelSerializer):
+    class Meta:
+        model = MasterclassInterest
+        fields = [
+            "name",
+            "email",
+            "industry",
+            "role",
+            "experience",
+            "message",
+            "consent",
+            "website",
+            "form_started",
+            *VISIT_FIELDS,
+        ]
+
+    def validate_email(self, value: str) -> str:
+        return value.strip().lower()
+
+    def validate_industry(self, value: str) -> str:
+        industry = (value or "").strip().lower()
+        if industry not in ALLOWED_MASTERCLASS_INDUSTRIES:
+            raise serializers.ValidationError("Please choose an industry from the list.")
+        return industry
+
+    def validate_experience(self, value: str) -> str:
+        experience = (value or "").strip().lower()
+        if experience not in ALLOWED_MASTERCLASS_EXPERIENCE:
+            raise serializers.ValidationError("Please choose an experience level from the list.")
+        return experience
+
+    def validate_role(self, value: str) -> str:
+        return _limited_text(value, 160, "Keep the role to 160 characters or less.")
 
     def validate_message(self, value: str) -> str:
         return _limited_text(value, 4000, "Keep the note to 4,000 characters or less.")

@@ -9,6 +9,7 @@ from .views import (
     DeskMeView,
     InquiryDetailView,
     InquiryListView,
+    MasterclassListView,
     NewsletterListView,
     NoteDetailView,
     NoteListView,
@@ -48,4 +49,6 @@ urlpatterns = [
     path("newsletter/<int:pk>/", NewsletterListView.as_view(), name="desk-newsletter-one"),
     path("academy/", AcademyListView.as_view(), name="desk-academy"),
     path("academy/<int:pk>/", AcademyListView.as_view(), name="desk-academy-one"),
+    path("masterclass/", MasterclassListView.as_view(), name="desk-masterclass"),
+    path("masterclass/<int:pk>/", MasterclassListView.as_view(), name="desk-masterclass-one"),
 ]

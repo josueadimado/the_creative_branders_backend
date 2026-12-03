@@ -17,7 +17,7 @@ from apps.content.models import (
     ProjectShot,
     SiteSettings,
 )
-from apps.core.models import AcademyInterest, InquiryMessage, NewsletterSignup, WaitlistSignup
+from apps.core.models import AcademyInterest, InquiryMessage, MasterclassInterest, NewsletterSignup, WaitlistSignup
 
 FAMILY_SLUGS = {slug for slug, _label in FAMILY_CHOICES}
 DEVICE_SLUGS = {slug for slug, _label in DEVICE_CHOICES}
@@ -325,3 +325,25 @@ class AcademyDeskSerializer(serializers.ModelSerializer):
     class Meta:
         model = AcademyInterest
         fields = ["id", "name", "email", "message", "consent_at", "created_at", "utm_source", "utm_medium", "utm_campaign", "utm_content", "landing_page", "referrer"]
+
+
+class MasterclassDeskSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = MasterclassInterest
+        fields = [
+            "id",
+            "name",
+            "email",
+            "industry",
+            "role",
+            "experience",
+            "message",
+            "consent_at",
+            "created_at",
+            "utm_source",
+            "utm_medium",
+            "utm_campaign",
+            "utm_content",
+            "landing_page",
+            "referrer",
+        ]

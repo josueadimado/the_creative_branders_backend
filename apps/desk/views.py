@@ -16,12 +16,13 @@ from rest_framework.views import APIView
 
 from apps.content.models import Note, Page, Project, ProjectShot, SiteSettings
 from apps.core.guards import clear_login_failures, login_blocked, note_login_failure
-from apps.core.models import AcademyInterest, InquiryMessage, NewsletterSignup, WaitlistSignup
+from apps.core.models import AcademyInterest, InquiryMessage, MasterclassInterest, NewsletterSignup, WaitlistSignup
 
 from .analytics import build_analytics
 from .serializers import (
     AcademyDeskSerializer,
     InquiryDeskSerializer,
+    MasterclassDeskSerializer,
     NewsletterDeskSerializer,
     NoteDeskSerializer,
     PageDeskSerializer,
@@ -132,6 +133,7 @@ class OverviewView(DeskAPIView):
                 "waitlist": WaitlistSignup.objects.count(),
                 "newsletter": NewsletterSignup.objects.count(),
                 "academy": AcademyInterest.objects.count(),
+                "masterclass": MasterclassInterest.objects.count(),
                 "latest_inquiries": InquiryDeskSerializer(latest, many=True).data,
                 "draft_projects": [_project_card(project) for project in drafts],
                 "leading_projects": [_project_card(project) for project in leading],
@@ -371,5 +373,25 @@ class AcademyListView(DeskAPIView):
 
     def delete(self, request, pk):
         row = get_object_or_404(AcademyInterest, pk=pk)
+        row.delete()
+        return Response(status=204)
+
+
+class MasterclassListView(DeskAPIView):
+    def get(self, request, pk=None):
+        rows = _search(
+            MasterclassInterest.objects.all(),
+            request,
+            "name",
+            "email",
+            "industry",
+            "role",
+            "experience",
+            "message",
+        )
+        return Response(MasterclassDeskSerializer(rows, many=True).data)
+
+    def delete(self, request, pk):
+        row = get_object_or_404(MasterclassInterest, pk=pk)
         row.delete()
         return Response(status=204)

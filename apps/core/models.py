@@ -161,6 +161,31 @@ class AcademyInterest(VisitRecord):
         return f"{self.name} <{self.email}>"
 
 
+class MasterclassInterest(VisitRecord):
+    """AI masterclass interest list — date announced after enough signups."""
+
+    name = models.CharField(max_length=120)
+    email = models.EmailField()
+    industry = models.CharField(max_length=80)
+    role = models.CharField(max_length=160, blank=True)
+    experience = models.CharField(max_length=40, blank=True)
+    message = models.TextField(blank=True)
+    consent_at = models.DateTimeField(
+        null=True,
+        blank=True,
+        help_text="When the visitor agreed we may use these details to reply.",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Masterclass interest"
+        verbose_name_plural = "Masterclass interest"
+
+    def __str__(self) -> str:
+        return f"{self.name} <{self.email}>"
+
+
 class StudioEvent(models.Model):
     """
     A meaningful site action, stored after analytics consent.

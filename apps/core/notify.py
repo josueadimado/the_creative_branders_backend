@@ -18,7 +18,7 @@ from django.core.mail import EmailMultiAlternatives
 from django.urls import reverse
 
 from .email_layout import escape, rows_html, wrap_html
-from .models import AcademyInterest, InquiryMessage, WaitlistSignup
+from .models import AcademyInterest, InquiryMessage, MasterclassInterest, WaitlistSignup
 from .site_settings import (
     BRAND_NAME,
     EMAIL,
@@ -385,6 +385,47 @@ def notify_academy(interest: AcademyInterest) -> None:
     )
     _safe_send(
         subject=_one_line(f"Academy interest · {interest.name}"),
+        text=text,
+        html=html,
+        recipients=[studio],
+        reply_to=interest.email,
+    )
+
+
+def notify_masterclass(interest: MasterclassInterest) -> None:
+    studio = (getattr(settings, "STUDIO_NOTIFY_EMAIL", "") or "").strip()
+    if not studio:
+        return
+    admin_url = _admin_change_url(interest)
+    facts = [
+        ("Name", interest.name),
+        ("Email", interest.email),
+        ("Industry", interest.industry),
+        ("Role", _blank(interest.role)),
+        ("Experience", _blank(interest.experience)),
+        ("Message", _blank(interest.message)),
+    ]
+    text = "\n".join(
+        [f"{label}: {value}" for label, value in facts]
+        + [""]
+        + _visit_text(interest)
+        + ["", f"Open in admin: {admin_url}"]
+    )
+    body_html = (
+        f"{rows_html(facts)}"
+        f'<p style="margin:20px 0 8px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;'
+        f'color:#5B6B7A;">Attribution</p>'
+        f"{rows_html(_visit_pairs(interest))}"
+        f'<p style="margin:16px 0 0;"><a href="{escape(admin_url)}" style="color:#2F6FED;font-size:13px;">'
+        f"Open in admin →</a></p>"
+    )
+    html = wrap_html(
+        title="AI masterclass interest",
+        intro=f"{interest.name} joined the AI masterclass interest list.",
+        body_html=body_html,
+    )
+    _safe_send(
+        subject=_one_line(f"AI masterclass · {interest.name}"),
         text=text,
         html=html,
         recipients=[studio],
