@@ -232,16 +232,10 @@ class MasterclassInterestSerializer(VisitFieldsMixin, ConsentRecordMixin, BotChe
         return value.strip().lower()
 
     def validate_phone(self, value: str) -> str:
-        text = _limited_text(value, 40, "Keep the phone number to 40 characters or less.")
-        if not text:
-            raise serializers.ValidationError("Please enter your phone number.")
-        return text
+        return _limited_text(value, 40, "Keep the phone number to 40 characters or less.")
 
     def validate_whatsapp(self, value: str) -> str:
-        text = _limited_text(value, 40, "Keep the WhatsApp number to 40 characters or less.")
-        if not text:
-            raise serializers.ValidationError("Please enter your WhatsApp number.")
-        return text
+        return _limited_text(value, 40, "Keep the WhatsApp number to 40 characters or less.")
 
     def validate_industry(self, value: str) -> str:
         industry = (value or "").strip().lower()
@@ -263,6 +257,18 @@ class MasterclassInterestSerializer(VisitFieldsMixin, ConsentRecordMixin, BotChe
 
     def validate_message(self, value: str) -> str:
         return _limited_text(value, 4000, "Keep the note to 4,000 characters or less.")
+
+    def validate(self, attrs):
+        attrs = super().validate(attrs)
+        phone = (attrs.get("phone") or "").strip()
+        whatsapp = (attrs.get("whatsapp") or "").strip()
+        if phone and whatsapp:
+            raise serializers.ValidationError("Please choose either phone or WhatsApp, not both.")
+        if not phone and not whatsapp:
+            raise serializers.ValidationError("Please enter a phone or WhatsApp number.")
+        attrs["phone"] = phone
+        attrs["whatsapp"] = whatsapp
+        return attrs
 
 
 class StudioEventSerializer(serializers.ModelSerializer):
