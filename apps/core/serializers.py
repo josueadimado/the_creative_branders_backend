@@ -259,7 +259,12 @@ class MasterclassInterestSerializer(VisitFieldsMixin, ConsentRecordMixin, BotChe
         return text
 
     def validate_message(self, value: str) -> str:
-        return _limited_text(value, 4000, "Keep the note to 4,000 characters or less.")
+        text = _limited_text(value, 4000, "Keep the note to 4,000 characters or less.")
+        if not text:
+            raise serializers.ValidationError(
+                "Please tell us what you would love to learn or gain from this masterclass."
+            )
+        return text
 
     def validate(self, attrs):
         attrs = super().validate(attrs)
