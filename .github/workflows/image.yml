@@ -64,6 +64,7 @@ jobs:
 
       # Same pattern as the frontend: after the image is published, ping Dokploy to pull it.
       # Secret name: DOKPLOY_DEPLOY_WEBHOOK (backend repo) — paste the webhook from the API service.
+      # Dokploy expects a GitHub-style push body with the branch, or it replies "Branch Not Match".
       - name: Deploy the new image
         env:
           WEBHOOK: ${{ secrets.DOKPLOY_DEPLOY_WEBHOOK }}
@@ -72,4 +73,7 @@ jobs:
             echo "::warning::No DOKPLOY_DEPLOY_WEBHOOK secret. The image was published. Deploy the backend service in Dokploy so it pulls ghcr.io/.../the_creative_branders_backend:main."
             exit 0
           fi
-          curl --fail --silent --show-error --request POST "$WEBHOOK"
+          curl --fail --silent --show-error --request POST "$WEBHOOK" \
+            --header "Content-Type: application/json" \
+            --header "X-GitHub-Event: push" \
+            --data '{"ref":"refs/heads/main","repository":{"full_name":"josueadimado/the_creative_branders_backend"}}'
