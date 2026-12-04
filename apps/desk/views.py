@@ -379,6 +379,9 @@ class AcademyListView(DeskAPIView):
 
 class MasterclassListView(DeskAPIView):
     def get(self, request, pk=None):
+        if pk is not None:
+            row = get_object_or_404(MasterclassInterest, pk=pk)
+            return Response(MasterclassDeskSerializer(row).data)
         rows = _search(
             MasterclassInterest.objects.all(),
             request,
