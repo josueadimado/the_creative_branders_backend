@@ -256,7 +256,10 @@ class MasterclassInterestSerializer(VisitFieldsMixin, ConsentRecordMixin, BotChe
         return experience
 
     def validate_role(self, value: str) -> str:
-        return _limited_text(value, 160, "Keep the role to 160 characters or less.")
+        text = _limited_text(value, 160, "Keep the current work/position to 160 characters or less.")
+        if not text:
+            raise serializers.ValidationError("Please enter your current work or position.")
+        return text
 
     def validate_message(self, value: str) -> str:
         return _limited_text(value, 4000, "Keep the note to 4,000 characters or less.")

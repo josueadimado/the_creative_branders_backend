@@ -403,7 +403,7 @@ def notify_masterclass(interest: MasterclassInterest) -> None:
         ("Phone", interest.phone),
         ("WhatsApp", interest.whatsapp),
         ("Industry", interest.industry),
-        ("Role", _blank(interest.role)),
+        ("Current work/position", interest.role),
         ("Experience", _blank(interest.experience)),
         ("Message", _blank(interest.message)),
     ]
