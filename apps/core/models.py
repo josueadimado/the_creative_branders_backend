@@ -165,7 +165,7 @@ class MasterclassInterest(VisitRecord):
     """AI masterclass interest list — date announced after enough signups."""
 
     name = models.CharField(max_length=120)
-    email = models.EmailField()
+    email = models.EmailField(blank=True)
     # One of phone or WhatsApp is required; the other may be blank.
     phone = models.CharField(max_length=40, blank=True)
     whatsapp = models.CharField(max_length=40, blank=True)

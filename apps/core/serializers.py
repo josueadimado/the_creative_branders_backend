@@ -211,6 +211,9 @@ ALLOWED_MASTERCLASS_EXPERIENCE = {"", "beginner", "some", "regular", "advanced"}
 
 
 class MasterclassInterestSerializer(VisitFieldsMixin, ConsentRecordMixin, BotCheckMixin, serializers.ModelSerializer):
+    # Email is optional — some people only leave a phone or WhatsApp number.
+    email = serializers.EmailField(required=False, allow_blank=True)
+
     class Meta:
         model = MasterclassInterest
         fields = [
@@ -229,7 +232,7 @@ class MasterclassInterestSerializer(VisitFieldsMixin, ConsentRecordMixin, BotChe
         ]
 
     def validate_email(self, value: str) -> str:
-        return value.strip().lower()
+        return (value or "").strip().lower()
 
     def validate_phone(self, value: str) -> str:
         return _limited_text(value, 40, "Keep the phone number to 40 characters or less.")

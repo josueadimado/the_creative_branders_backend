@@ -399,7 +399,7 @@ def notify_masterclass(interest: MasterclassInterest) -> None:
     admin_url = _admin_change_url(interest)
     facts = [
         ("Name", interest.name),
-        ("Email", interest.email),
+        ("Email", _blank(interest.email)),
         ("Phone", _blank(interest.phone)),
         ("WhatsApp", _blank(interest.whatsapp)),
         ("Industry", interest.industry),
@@ -431,5 +431,5 @@ def notify_masterclass(interest: MasterclassInterest) -> None:
         text=text,
         html=html,
         recipients=[studio],
-        reply_to=interest.email,
+        reply_to=interest.email or None,
     )
